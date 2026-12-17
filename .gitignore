@@ -12,7 +12,3 @@
 .cursor/
 CLAUDE.md
 AGENTS.md
-
-# satelle: .satelle/ is tracked; secrets and machine-local overrides are not.
-.satelle/**/.env
-.satelle/**/*.local.*
