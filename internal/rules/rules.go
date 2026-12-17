@@ -20,9 +20,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
-	"github.com/bobmcallan/riskelle/internal/score"
-	"github.com/bobmcallan/riskelle/internal/version"
+	"github.com/orbelle/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/version"
 )
 
 // Path is where a repository keeps its rules; it is also the rules source a

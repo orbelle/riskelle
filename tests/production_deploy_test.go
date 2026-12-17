@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // prdReleaseYML is a release pipeline whose deployment job deploys to the

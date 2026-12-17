@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/report"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // siteRolesTF gives a principal a role on each of two sites, each scoped by

@@ -16,7 +16,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/report"
 )
 
 const adoTemplate = "../ado/riskelle.yml"

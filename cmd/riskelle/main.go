@@ -10,10 +10,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
-	"github.com/bobmcallan/riskelle/internal/report"
-	"github.com/bobmcallan/riskelle/internal/rules"
-	"github.com/bobmcallan/riskelle/internal/version"
+	"github.com/orbelle/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/rules"
+	"github.com/orbelle/riskelle/internal/version"
 )
 
 const usage = `usage: riskelle <command>

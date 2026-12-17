@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // TestSecretAddedFloorsHigh drives the built binary. A GitHub token added to

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // TestUntestedUnpairedLanguages pins the rule for Shell and Terraform files:

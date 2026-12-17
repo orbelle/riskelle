@@ -3,7 +3,7 @@ package score
 import (
 	"sort"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // areas lists the sensitive areas the changed files land in: the built-in

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // fixtureGit runs git in dir with the developer's global and system config

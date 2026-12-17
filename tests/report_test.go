@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/report"
 )
 
 // TestReportFormatsAndContext drives the built binary's estimate in both

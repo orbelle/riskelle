@@ -26,7 +26,7 @@ func TestBuiltBinaryReportsLdflagsVersion(t *testing.T) {
 
 	const want = "v9.9.9-test"
 	build := exec.Command("go", "build", "-o", bin,
-		"-ldflags", "-X github.com/bobmcallan/riskelle/internal/version.version="+want, ".")
+		"-ldflags", "-X github.com/orbelle/riskelle/internal/version.version="+want, ".")
 	if out, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("go build: %v\n%s", err, out)
 	}

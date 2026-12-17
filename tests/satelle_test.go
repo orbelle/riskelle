@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/report"
 )
 
 // gateSkill is the satelle gate riskelle ships for a repo to install.

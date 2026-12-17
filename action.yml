@@ -10,7 +10,7 @@ inputs:
     default: ${{ github.token }}
   repository:
     description: The repository riskelle releases are read from, for a mirror; its releases/download/<version>/ holds install.sh.
-    default: https://github.com/bobmcallan/riskelle
+    default: https://github.com/orbelle/riskelle
 
 outputs:
   total:

@@ -7,7 +7,7 @@ package score
 import (
 	"sort"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // Level is the band a total is reported in.

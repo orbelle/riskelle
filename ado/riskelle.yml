@@ -21,7 +21,7 @@ parameters:
       vmImage: ubuntu-latest
   - name: repository
     type: string
-    default: https://github.com/bobmcallan/riskelle
+    default: https://github.com/orbelle/riskelle
 
 jobs:
   - job: riskelle

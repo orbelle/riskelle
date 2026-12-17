@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // toolHeader is the two-line header a tool writes on a file it owns.

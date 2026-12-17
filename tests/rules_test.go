@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
-	"github.com/bobmcallan/riskelle/internal/rules"
-	"github.com/bobmcallan/riskelle/internal/score"
-	"github.com/bobmcallan/riskelle/internal/version"
+	"github.com/orbelle/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/rules"
+	"github.com/orbelle/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/version"
 )
 
 // rulesFixture commits files on main, branches topic and commits topic's

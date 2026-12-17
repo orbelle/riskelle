@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 func TestDefaultRulesValid(t *testing.T) {
@@ -69,7 +69,7 @@ func TestScorePackageImportsArePure(t *testing.T) {
 	allowed := map[string]bool{
 		"path": true, // pure string operations on slash-separated paths
 		"sort": true,
-		"github.com/bobmcallan/riskelle/internal/facts": true,
+		"github.com/orbelle/riskelle/internal/facts": true,
 	}
 	paths, err := filepath.Glob("*.go")
 	if err != nil {
