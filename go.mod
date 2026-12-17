@@ -1,4 +1,4 @@
-module github.com/bobmcallan/riskelle
+module github.com/orbelle/riskelle
 
 go 1.26
 

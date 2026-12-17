@@ -45,7 +45,7 @@ SOURCE_DATE_EPOCH=$(git log -1 --format=%ct HEAD)
 export SOURCE_DATE_EPOCH
 
 targets=(linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64)
-ldflags="-s -w -X github.com/bobmcallan/riskelle/internal/version.version=$version"
+ldflags="-s -w -X github.com/orbelle/riskelle/internal/version.version=$version"
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT

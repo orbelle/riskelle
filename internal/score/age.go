@@ -1,6 +1,6 @@
 package score
 
-import "github.com/bobmcallan/riskelle/internal/facts"
+import "github.com/orbelle/riskelle/internal/facts"
 
 // branchAge scores how long the branch stayed away from the trunk, as two
 // entries: the days from its first commit to head, and the commits the trunk

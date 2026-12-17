@@ -36,7 +36,7 @@ func standInRelease(t *testing.T) string {
 	}
 	for _, tag := range []string{"v0.0.1", "v0.0.2", "v0.0.3", "v0.0.4"} {
 		name := "riskelle_" + tag + "_" + runtime.GOOS + "_" + runtime.GOARCH
-		buildRiskelle(t, filepath.Join(stage, name), "-ldflags", "-X github.com/bobmcallan/riskelle/internal/version.version="+tag)
+		buildRiskelle(t, filepath.Join(stage, name), "-ldflags", "-X github.com/orbelle/riskelle/internal/version.version="+tag)
 		dir := filepath.Join(releases, tag)
 		if err := os.Mkdir(dir, 0o755); err != nil {
 			t.Fatal(err)

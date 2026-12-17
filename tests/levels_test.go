@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/report"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // TestConfiguredLevels drives the built binary with the level bands a repo

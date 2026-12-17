@@ -3,7 +3,7 @@ package score
 import (
 	"sort"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // MeasureImpact names the impact measure: how many places depend on what

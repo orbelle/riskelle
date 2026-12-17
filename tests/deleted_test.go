@@ -10,9 +10,9 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
-	"github.com/bobmcallan/riskelle/internal/report"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // deletionFixture commits base on main, then on topic removes rm (a file or a

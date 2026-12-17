@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // mixed is a change touching code, tests, docs, a lock file and generated

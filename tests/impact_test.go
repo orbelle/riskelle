@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // impactJSON collects the facts of main..topic in dir three times, from the

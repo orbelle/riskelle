@@ -3,7 +3,7 @@ package score
 import (
 	"sort"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // degree scores how much existing code the change alters: the lines added and

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/rules"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/rules"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // TestOwnRules: riskelle's own .risk/rules.json, as committed, is accepted on

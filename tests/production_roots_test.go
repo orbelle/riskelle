@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/report"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/report"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // grantTF is a Terraform file of about n+6 lines in terraform fmt layout: a

@@ -12,7 +12,7 @@ import (
 
 // version is set by release builds:
 //
-//	-ldflags "-X github.com/bobmcallan/riskelle/internal/version.version=v1.2.3"
+//	-ldflags "-X github.com/orbelle/riskelle/internal/version.version=v1.2.3"
 var version string
 
 // commitLen is how many characters of the VCS revision are reported.
