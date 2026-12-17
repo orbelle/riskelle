@@ -796,68 +796,45 @@ owner's approval rather than return it to be split.
 
 ## With satelle
 
-With [satelle](https://github.com/bobmcallan/satelle), a story carries its
-riskelle estimate from planning, which the developer and the agent work down,
-and its actual score from the real diff; a High estimate is sent back to be
-split. riskelle itself knows nothing of satelle: the wiring below is a few
-shell commands (they need `jq`) and one coded satelle gate.
+A factory run by [Satelle 2](https://github.com/orbelle/satelle-2) can stop a
+change riskelle scores High before it lands, with a check gate that runs
+[`integrations/satelle/riskelle-risk-check.sh`](integrations/satelle/riskelle-risk-check.sh)
+on the story's revision. riskelle itself knows nothing of Satelle; the script
+needs `riskelle`, `git` and `jq` on the PATH.
 
-**Install.** Copy `integrations/satelle/riskelle-risk-review.md` into the
-repo's `.satelle/skills/`, then add its gate to the workflow beside satelle's
-own `satelle-estimate-actual-review` gate (keep that one too):
+`riskelle-risk-check.sh BASE` runs `riskelle score --base BASE --head HEAD` in
+the checkout it is started in:
+
+- Low or Medium: it exits 0 and prints `riskelle: total <n>, level <level>`.
+- High: it exits 1 and prints one finding,
+  `SATELLE-FINDING riskelle-high total <n>, level High, triggers: <class> (<why>: <paths>); ...`,
+  naming every trigger the report lists (`none` when the level comes from the
+  shape alone).
+- riskelle, `jq` or `git` missing, no Git checkout, a base ref that does not
+  exist, or a failed score: it exits 2 with a line naming what is wrong, and
+  prints no finding.
+
+**Install.** Copy the script into the factory's `.satelle/scripts/`, then name
+it as a command of the member in `.satelle/satelle.toml`, with the member's
+main branch as the base:
 
 ```toml
-[[gate]]
-skill = "riskelle-risk-review"
-on = ["in_progress", "<last state before the branch lands>", "done"]
-for = ["*"]
+[members.<member>.commands]
+riskelle-risk = "sh {scripts}/riskelle-risk-check.sh main"
 ```
 
-and run `satelle workflow validate`.
+add a check gate for that command to `.satelle/gates.toml`:
 
-**Tags.** The figures sit in the story's tags, next to satelle's own
-`estimate-*` and `actual-*`:
-
-| Tag | Holds |
-| --- | --- |
-| `estimate-risk:<total>` | the estimate's total, 0-100 |
-| `estimate-risk-level:<level>` | the estimate's level: low, medium or high |
-| `actual-risk:<total>` | the real diff's total, 0-100 |
-| `actual-risk-level:<level>` | the real diff's level |
-
-**Estimate at planning**, before requesting `plan → in_progress` (re-run it
-whenever the plan changes; it replaces the previous figure):
-
-```sh
-riskelle estimate plan.json > risk-estimate.json
-satelle story set <id> --remove-tags estimate-risk:,estimate-risk-level:
-satelle story set <id> --add-tags "estimate-risk:$(jq .total risk-estimate.json),estimate-risk-level:$(jq -r '.level|ascii_downcase' risk-estimate.json)"
-satelle story attach <id> --name risk-estimate --type output --file risk-estimate.json
+```toml
+[gates]
+riskelle-risk = { kind = "check", command = "riskelle-risk", timeout = "5m", mode = "enforce" }
 ```
 
-**Actual before it lands**, in the story's tree, before the branch merges into
-the target (once it has landed, the merge base is the head and the diff is
-empty):
-
-```sh
-riskelle score --base <target> --head HEAD > risk-actual.json
-satelle story set <id> --remove-tags actual-risk:,actual-risk-level:
-satelle story set <id> --add-tags "actual-risk:$(jq .total risk-actual.json),actual-risk-level:$(jq -r '.level|ascii_downcase' risk-actual.json)"
-satelle story attach <id> --name risk-actual --type output --file risk-actual.json
-```
-
-The attached reports keep the riskelle version and rules hash behind each
-figure.
-
-**A High estimate** is refused at `in_progress` until the story is split. The
-one exit is a developer's decision, taken from their own terminal (satelle
-refuses it from an agent session):
-`satelle story waive <id> --gate riskelle-risk-review --check high-estimate --reason "..."`.
-The gate reads that waiver from its payload and records it in its verdict
-notes; no other check of the gate can be waived.
-
-The gate's exact behaviour on each edge, including the estimate-beside-actual
-line it leaves for reviewers, is in the skill file itself.
+and list `riskelle-risk` among the gates of a station before the story lands
+(for example the station that runs the unit tests). Satelle applies the
+process change as governed work; the gate then holds a High change with its
+`riskelle-high` finding, and a passing run leaves the total and level in the
+gate's evidence.
 
 ## Rules
 
