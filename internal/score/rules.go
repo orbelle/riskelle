@@ -1,6 +1,6 @@
 package score
 
-import "github.com/bobmcallan/riskelle/internal/facts"
+import "github.com/orbelle/riskelle/internal/facts"
 
 // Band is one fixed point band of a measure: a value at or above Min scores
 // Points, unless a later band also matches.

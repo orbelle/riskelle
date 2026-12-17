@@ -1,12 +1,12 @@
 #!/bin/sh
 # riskelle installer: one command puts the riskelle CLI on the PATH.
 #
-#   curl -fsSL https://github.com/bobmcallan/riskelle/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/orbelle/riskelle/releases/latest/download/install.sh | sh
 #
 # Pin a release, or pick the directory, in front of sh:
 #
-#   curl -fsSL https://github.com/bobmcallan/riskelle/releases/latest/download/install.sh | RISKELLE_VERSION=vX.Y.Z sh
-#   curl -fsSL https://github.com/bobmcallan/riskelle/releases/latest/download/install.sh | RISKELLE_INSTALL_DIR=/usr/local/bin sh
+#   curl -fsSL https://github.com/orbelle/riskelle/releases/latest/download/install.sh | RISKELLE_VERSION=vX.Y.Z sh
+#   curl -fsSL https://github.com/orbelle/riskelle/releases/latest/download/install.sh | RISKELLE_INSTALL_DIR=/usr/local/bin sh
 #
 # It is published as the install.sh asset of every release (scripts/release.sh
 # copies it). It picks the release archive for this machine (linux or darwin,
@@ -21,14 +21,14 @@
 #                         redirect (no API call, no token).
 #   RISKELLE_INSTALL_DIR  where riskelle is installed; default ~/.local/bin.
 #   RISKELLE_REPO_URL     the repository releases are read from, for a mirror
-#                         or a test; default https://github.com/bobmcallan/riskelle.
+#                         or a test; default https://github.com/orbelle/riskelle.
 #                         Assets are read from <url>/releases/download/<tag>/.
 #
 # Needs sh, curl, tar, and sha256sum or shasum. Windows is not covered:
 # download the .zip archive from the release.
 set -eu
 
-repo=${RISKELLE_REPO_URL:-https://github.com/bobmcallan/riskelle}
+repo=${RISKELLE_REPO_URL:-https://github.com/orbelle/riskelle}
 dir=${RISKELLE_INSTALL_DIR:-$HOME/.local/bin}
 
 fail() {

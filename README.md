@@ -13,7 +13,7 @@ the shape score, which is advisory context. Key on `triggers`, not
 ## Install
 
 ```sh
-curl -fsSL https://github.com/bobmcallan/riskelle/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/orbelle/riskelle/releases/latest/download/install.sh | sh
 ```
 
 It installs the latest release for Linux or macOS (amd64 or arm64) into
@@ -24,7 +24,7 @@ release and `RISKELLE_INSTALL_DIR` picks the directory, both in front of `sh`
 [`scripts/install.sh`](scripts/install.sh) documents the rest.
 
 Or build it from source with the Go version in `go.mod`:
-`go install github.com/bobmcallan/riskelle/cmd/riskelle@latest`, or
+`go install github.com/orbelle/riskelle/cmd/riskelle@latest`, or
 `go build -o ~/.local/bin/riskelle ./cmd/riskelle` from a clone. A build from
 a clone reports its version as `dev`; release builds are stamped by
 `scripts/release.sh`.
@@ -990,7 +990,7 @@ workflow to copy. The repository is public, so installing needs no token.
 To adopt it in a repository:
 
 1. Copy `.github/workflows/riskelle.yml` to `.github/workflows/` and replace
-   `uses: ./` with `uses: bobmcallan/riskelle@vX.Y.Z`. The `version` input is
+   `uses: ./` with `uses: orbelle/riskelle@vX.Y.Z`. The `version` input is
    optional: left out, it is `latest`; set it to a tag (v0.19.0 or later, the
    first release with `install.sh`) to pin the scale. Keep its permissions (`pull-requests: write` and
    `statuses: write` for the default token, which posts the status and the
@@ -1034,7 +1034,7 @@ adopt it:
        - repository: riskelle
          type: github
          endpoint: riskelle-github
-         name: bobmcallan/riskelle
+         name: orbelle/riskelle
          ref: refs/tags/vX.Y.Z
 
    jobs:
@@ -1084,7 +1084,7 @@ served at `releases/latest/download/install.sh`) to a GitHub Release named
 after the tag. A tag whose commit is not on `main` fails the run. A pushed tag is
 never moved: a broken release is fixed forward with the next patch version.
 Once the Release is published, the workflow's `pages` job publishes this README
-as the project site at https://bobmcallan.github.io/riskelle/.
+as the project site at https://orbelle.github.io/riskelle/.
 
 Verify a download:
 

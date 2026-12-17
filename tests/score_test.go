@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // TestScoreCollectedFacts scores a change collected from a fixture repository

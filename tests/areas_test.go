@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/score"
+	"github.com/orbelle/riskelle/internal/score"
 )
 
 // TestAreasFromTargetRules: a change lands in every built-in sensitive area

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bobmcallan/riskelle/internal/facts"
+	"github.com/orbelle/riskelle/internal/facts"
 )
 
 // TestCollectClassifiesChangedPaths drives collection against a fixture

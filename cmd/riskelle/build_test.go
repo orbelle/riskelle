@@ -11,7 +11,7 @@ import (
 // TestBuiltBinaryReportsLdflagsVersion builds the real binary with the
 // release-time ldflags hook and runs it, proving the binary is named riskelle
 // and that the variable release builds set is the one it prints.
-func TestBuiltBinaryReportsLdflagsVersion(t *testing.T) {
+func TestAC4BuiltBinaryReportsLdflagsVersion(t *testing.T) {
 	if testing.Short() {
 		t.Skip("builds a binary")
 	}
@@ -26,7 +26,7 @@ func TestBuiltBinaryReportsLdflagsVersion(t *testing.T) {
 
 	const want = "v9.9.9-test"
 	build := exec.Command("go", "build", "-o", bin,
-		"-ldflags", "-X github.com/bobmcallan/riskelle/internal/version.version="+want, ".")
+		"-ldflags", "-X github.com/orbelle/riskelle/internal/version.version="+want, ".")
 	if out, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("go build: %v\n%s", err, out)
 	}
