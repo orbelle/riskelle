@@ -1063,6 +1063,13 @@ never moved: a broken release is fixed forward with the next patch version.
 Once the Release is published, the workflow's `pages` job publishes this README
 as the project site at https://orbelle.github.io/riskelle/.
 
+No GitHub workflow runs riskelle's tests. They run before a change lands on `main`:
+
+```sh
+go test ./...
+go test -count=1 -tags integration ./tests/...
+```
+
 Verify a download:
 
 ```sh
